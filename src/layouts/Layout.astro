@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/space-grotesk';
+import { getImage } from 'astro:assets';
 import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import spaceGroteskWoff2 from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
@@ -10,13 +9,29 @@ import profileImage from '../assets/jatc.webp';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const optimizedProfileImage = await getImage({
+  src: profileImage,
+  width: 400,
+  height: 400,
+  format: 'webp',
+});
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="theme-color"
+      content="#f8fafc"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#020617"
+      media="(prefers-color-scheme: dark)"
+    />
     <script is:inline>
       const theme = (() => {
         try {
@@ -28,6 +43,12 @@ const t = useTranslations(lang);
           }
         } catch {
           // Fallback if storage is restricted
+        }
+        if (
+          typeof window !== 'undefined' &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches
+        ) {
+          return 'dark';
         }
         return 'light';
       })();
@@ -107,10 +128,10 @@ const t = useTranslations(lang);
     />
     <meta property="og:title" content={t('layout.title')} />
     <meta property="og:description" content={t('seo.description')} />
-    <meta property="og:image" content="https://www.jatc.co/jatc.png?v=0.7.2" />
+    <meta property="og:image" content="https://www.jatc.co/jatc.png?v=0.8.0" />
     <meta
       property="og:image:secure_url"
-      content="https://www.jatc.co/jatc.png?v=0.7.2"
+      content="https://www.jatc.co/jatc.png?v=0.8.0"
     />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="800" />
@@ -130,16 +151,16 @@ const t = useTranslations(lang);
     />
     <meta name="twitter:title" content={t('layout.title')} />
     <meta name="twitter:description" content={t('seo.description')} />
-    <meta name="twitter:image" content="https://www.jatc.co/jatc.png?v=0.7.2" />
+    <meta name="twitter:image" content="https://www.jatc.co/jatc.png?v=0.8.0" />
     <meta
       name="twitter:image:alt"
       content="John Alexander Toro Cortés - Development Manager & Technical Lead"
     />
 
-    <!-- Preload LCP Image -->
+    <!-- Preload LCP Image (matches Hero.astro Sharp-resized 400x400 WebP) -->
     <link
       rel="preload"
-      href={profileImage.src}
+      href={optimizedProfileImage.src}
       as="image"
       type="image/webp"
       fetchpriority="high"
@@ -174,7 +195,6 @@ const t = useTranslations(lang);
         font-family:
           'Space Grotesk Variable', 'Space Grotesk Fallback', system-ui,
           sans-serif;
-        font-display: swap;
         font-size: 3.5rem;
         line-height: 1.1;
         margin-bottom: 1.5rem;
@@ -246,8 +266,11 @@ const t = useTranslations(lang);
       })}
     />
   </head>
-  <body data-copy-link-text={t('action.copyLink')}>
-    <a href="#about" class="skip-link">
+  <body
+    data-copy-link-text={t('action.copyLink')}
+    data-copied-text={t('action.copied')}
+  >
+    <a href="#main-content" class="skip-link">
       {t('action.skipToContent')}
     </a>
     <div
@@ -288,7 +311,17 @@ const t = useTranslations(lang);
       document.addEventListener('DOMContentLoaded', () => {
         const copyLinkText =
           document.body.getAttribute('data-copy-link-text') || 'Copy link';
+        const copiedText =
+          document.body.getAttribute('data-copied-text') || 'Copied!';
         const sections = document.querySelectorAll('section[id]');
+        let hasUserScrolled = false;
+        window.addEventListener(
+          'scroll',
+          () => {
+            hasUserScrolled = true;
+          },
+          { once: true, passive: true }
+        );
 
         const observerOptions = {
           root: null,
@@ -317,18 +350,27 @@ const t = useTranslations(lang);
           return svg;
         };
 
+        const navLinks = document.querySelectorAll(
+          '.desktop-nav a, .mobile-nav a'
+        );
+
         const observer = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               const id = entry.target.getAttribute('id');
               if (id && /^[a-zA-Z0-9_-]+$/.test(id)) {
-                history.replaceState(null, null, `#${id}`);
-                // Highlight active link in header
-                document.querySelectorAll('.desktop-nav a').forEach((link) => {
-                  if (link.getAttribute('href') === `#${id}`) {
-                    link.classList.add('active-link');
+                if (hasUserScrolled) {
+                  const nextUrl =
+                    id === 'home' ? window.location.pathname : `#${id}`;
+                  history.replaceState(null, '', nextUrl);
+                }
+                navLinks.forEach((link) => {
+                  const isActive = link.getAttribute('href') === `#${id}`;
+                  link.classList.toggle('active-link', isActive);
+                  if (isActive) {
+                    link.setAttribute('aria-current', 'location');
                   } else {
-                    link.classList.remove('active-link');
+                    link.removeAttribute('aria-current');
                   }
                 });
               }
@@ -375,10 +417,15 @@ const t = useTranslations(lang);
               if (!/^[a-zA-Z0-9_-]+$/.test(section.id)) return;
               const url = new URL(window.location.href);
               url.hash = section.id;
-              navigator.clipboard.writeText(url.toString()).then(() => {
-                linkBtn.classList.add('copied');
-                setTimeout(() => linkBtn.classList.remove('copied'), 2000);
-              });
+              navigator.clipboard
+                ?.writeText(url.toString())
+                .then(() => {
+                  linkBtn.classList.add('copied');
+                  const announcer = document.getElementById('sr-announcer');
+                  if (announcer) announcer.textContent = copiedText;
+                  setTimeout(() => linkBtn.classList.remove('copied'), 2000);
+                })
+                .catch(() => {});
             });
 
             title.appendChild(linkBtn);

@@ -10,6 +10,11 @@ const projects = [
     title: t('projects.githubHelpers.title'),
     tagline: t('projects.githubHelpers.tagline'),
     description: t('projects.githubHelpers.desc'),
+    highlights: [
+      t('projects.githubHelpers.h1'),
+      t('projects.githubHelpers.h2'),
+      t('projects.githubHelpers.h3'),
+    ],
     technologies: [
       'Node.js',
       'Express',
@@ -28,6 +33,11 @@ const projects = [
     title: t('projects.jatcPortfolio.title'),
     tagline: t('projects.jatcPortfolio.tagline'),
     description: t('projects.jatcPortfolio.desc'),
+    highlights: [
+      t('projects.jatcPortfolio.h1'),
+      t('projects.jatcPortfolio.h2'),
+      t('projects.jatcPortfolio.h3'),
+    ],
     technologies: [
       'Astro v7',
       'TypeScript',
@@ -120,6 +130,7 @@ const projects = [
               data-title={project.title}
               data-desc={project.description}
               data-stack={project.technologies.join(', ')}
+              data-highlights={JSON.stringify(project.highlights)}
             >
               <svg
                 width="18"
@@ -201,10 +212,10 @@ const projects = [
         <p id="project-modal-desc" class="project-modal-desc"></p>
         <div class="project-modal-section">
           <h4>{t('projects.architectureTitle')}</h4>
-          <ul class="project-modal-highlights">
-            <li>✓ Clean Architecture & Modular Microservices Design</li>
-            <li>✓ High-Performance Static & API Response Caching</li>
-            <li>✓ Enterprise Security Standards & Zero Vulnerabilities</li>
+          <ul id="project-modal-highlights" class="project-modal-highlights">
+            <li>✓ {t('projects.jatcPortfolio.h1')}</li>
+            <li>✓ {t('projects.jatcPortfolio.h2')}</li>
+            <li>✓ {t('projects.jatcPortfolio.h3')}</li>
           </ul>
         </div>
         <div class="project-modal-section">
@@ -516,30 +527,58 @@ const projects = [
 
 <script>
   const initProjectModal = () => {
-    const detailBtns = document.querySelectorAll('.project-detail-btn');
     const modal = document.getElementById('project-modal');
     const closeBtn = document.getElementById('project-modal-close');
     const titleEl = document.getElementById('project-modal-title');
     const descEl = document.getElementById('project-modal-desc');
     const stackEl = document.getElementById('project-modal-stack');
+    const highlightsEl = document.getElementById('project-modal-highlights');
+    const detailBtns = document.querySelectorAll('.project-detail-btn');
 
-    if (!modal || !closeBtn || !titleEl || !descEl || !stackEl) return;
+    if (
+      !modal ||
+      !closeBtn ||
+      !titleEl ||
+      !descEl ||
+      !stackEl ||
+      modal.dataset.initialized === 'true'
+    ) {
+      return;
+    }
+    modal.dataset.initialized = 'true';
 
     let lastFocusedElement: HTMLElement | null = null;
+
+    const getFocusableElements = () =>
+      Array.from(
+        modal.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
 
     const openModal = (
       title: string,
       desc: string,
       stack: string,
+      highlights: string[],
       triggerBtn: HTMLElement
     ) => {
       lastFocusedElement = triggerBtn;
       titleEl.textContent = title;
       descEl.textContent = desc;
       stackEl.textContent = stack;
+      if (highlightsEl && highlights.length > 0) {
+        highlightsEl.replaceChildren();
+        highlights.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = `✓ ${item}`;
+          highlightsEl.appendChild(li);
+        });
+      }
       modal.removeAttribute('inert');
       modal.classList.add('active');
       modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
       closeBtn.focus();
     };
 
@@ -547,6 +586,7 @@ const projects = [
       modal.classList.remove('active');
       modal.setAttribute('aria-hidden', 'true');
       modal.setAttribute('inert', '');
+      document.body.style.overflow = '';
       if (lastFocusedElement) {
         lastFocusedElement.focus();
         lastFocusedElement = null;
@@ -558,7 +598,20 @@ const projects = [
         const title = btn.getAttribute('data-title') || '';
         const desc = btn.getAttribute('data-desc') || '';
         const stack = btn.getAttribute('data-stack') || '';
-        openModal(title, desc, stack, btn as HTMLElement);
+        let highlights: string[] = [];
+        try {
+          const parsed = JSON.parse(
+            btn.getAttribute('data-highlights') || '[]'
+          );
+          if (Array.isArray(parsed)) {
+            highlights = parsed.filter(
+              (v): v is string => typeof v === 'string'
+            );
+          }
+        } catch {
+          highlights = [];
+        }
+        openModal(title, desc, stack, highlights, btn as HTMLElement);
       });
     });
 
@@ -567,12 +620,30 @@ const projects = [
       if (e.target === modal) closeModal();
     });
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) {
+      if (!modal.classList.contains('active')) return;
+      if (e.key === 'Escape') {
         closeModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusable = getFocusableElements();
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
   };
 
-  document.addEventListener('DOMContentLoaded', initProjectModal);
-  document.addEventListener('astro:page-load', initProjectModal);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProjectModal);
+  } else {
+    initProjectModal();
+  }
 </script>

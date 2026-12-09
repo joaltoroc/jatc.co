@@ -132,15 +132,40 @@ describe('Repository Version & Security Synchronization', () => {
       path.join(rootDir, 'public', '.htaccess'),
       'utf-8'
     );
+    expect(htaccess).toContain('ErrorDocument 404 /404.html');
     expect(htaccess).toContain('ServerSignature Off');
     expect(htaccess).toContain('Header always unset X-Powered-By');
     expect(htaccess).toContain('Header always set Content-Security-Policy');
     expect(htaccess).toContain('Header always set Strict-Transport-Security');
+    expect(htaccess).toContain('Header always set X-XSS-Protection "0"');
     expect(htaccess).toContain(
       'Header always set X-Permitted-Cross-Domain-Policies "none"'
     );
     expect(htaccess).toContain("frame-ancestors 'none'");
     expect(htaccess).toContain("object-src 'none'");
+    expect(htaccess).toContain("worker-src 'self';");
+    expect(htaccess).toContain('no-cache, must-revalidate');
+    expect(htaccess).toContain('AddEncoding br .br');
+
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(rootDir, 'public', 'site.webmanifest'), 'utf-8')
+    );
+    expect(manifest.name.length).toBeGreaterThan(0);
+    expect(manifest.short_name.length).toBeGreaterThan(0);
+    expect(manifest.start_url).toBe('/');
+
+    const builtIndex = path.join(rootDir, 'dist', 'index.html');
+    if (fs.existsSync(builtIndex)) {
+      const html = fs.readFileSync(builtIndex, 'utf-8');
+      const preloadMatch = html.match(
+        /<link rel="preload" href="([^"]+)" as="image"/
+      );
+      const heroImgMatch = html.match(
+        /<img src="([^"]+)"[^>]*class="hero-profile-img"/
+      );
+      expect(preloadMatch?.[1]).toBeTruthy();
+      expect(preloadMatch?.[1]).toBe(heroImgMatch?.[1]);
+    }
 
     const swContent = fs.readFileSync(
       path.join(rootDir, 'public', 'sw.js'),

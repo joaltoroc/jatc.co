@@ -1,5 +1,5 @@
-# Redirigir errores 404 a la página de inicio
-ErrorDocument 404 /
+# Servir página 404 personalizada con código HTTP 404 real (evita soft-404 en SEO)
+ErrorDocument 404 /404.html
 
 # Desactivar el listado de directorios y firma del servidor por seguridad
 Options -Indexes
@@ -27,22 +27,43 @@ ServerSignature Off
   </IfModule>
 </FilesMatch>
 
-# Forzar HTTPS vía mod_rewrite si está habilitado
+# Forzar HTTPS y servir activos pre-comprimidos Brotli (.br) y Gzip (.gz)
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Servir activos pre-comprimidos Brotli (.br) si el cliente los soporta y existen en disco
+  RewriteCond %{HTTP:Accept-Encoding} br
+  RewriteCond %{REQUEST_FILENAME}\.br -f
+  RewriteRule ^(.+\.(?:html|css|js|svg|xml|json|txt|webmanifest))$ $1.br [L]
+
+  # Servir activos pre-comprimidos Gzip (.gz) como fallback si el cliente los soporta y existen en disco
+  RewriteCond %{HTTP:Accept-Encoding} gzip
+  RewriteCond %{REQUEST_FILENAME}\.gz -f
+  RewriteRule ^(.+\.(?:html|css|js|svg|xml|json|txt|webmanifest))$ $1.gz [L]
 </IfModule>
 
-# MIME types mappings
+# MIME types y codificaciones pre-comprimidas
 <IfModule mod_mime.c>
   AddType font/woff2 .woff2
   AddType font/woff .woff
   AddType application/font-woff2 .woff2
   AddType image/webp .webp
+  AddEncoding br .br
+  AddEncoding gzip .gz
 </IfModule>
 
-# Enable Gzip Compression
+<IfModule mod_headers.c>
+  <FilesMatch "\.br$">
+    Header append Vary Accept-Encoding
+  </FilesMatch>
+  <FilesMatch "\.gz$">
+    Header append Vary Accept-Encoding
+  </FilesMatch>
+</IfModule>
+
+# Enable Gzip Compression (fallback dinámico si no existe archivo pre-comprimido)
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/x-javascript application/json application/xml font/woff2 font/woff image/svg+xml
 </IfModule>
@@ -64,11 +85,11 @@ ServerSignature Off
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
   ExpiresByType application/x-javascript "access plus 1 year"
-  ExpiresByType application/manifest+json "access plus 1 year"
 
   ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType text/xml "access plus 0 seconds"
   ExpiresByType text/plain "access plus 0 seconds"
+  ExpiresByType application/manifest+json "access plus 0 seconds"
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -77,13 +98,13 @@ ServerSignature Off
   Header always unset X-Powered-By
 
   # Enhanced Content Security Policy (CSP)
-  Header always set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://stats.g.doubleclick.net https://www.google.com https://www.google.com.co; script-src 'self' 'sha256-31fQF/g9KGmEnutu6M7cTHdK4cN5J5z5NRerO5mFMfQ=' 'sha256-6qE4uvX+SzyAaO9MBZfuaqnejYjwg52teNNjLuMh8zw=' 'sha256-9e87km+FLNSzdjDCcmZ/MpgPuK0AO9dUMGnsFdzhJzM=' 'sha256-DjJjXNbWwrzDz80ggPPHhU3Rdn+GqY+XiZ/kT4v+O/c=' 'sha256-InFWGOLhvYR6yAV1D0D5eSiGkw0NRIuS/Qfwqiw+LME=' 'sha256-Nxyl0BbYAZ7FftrChNpIq/c/gDqzAhl+bwg0muInjLw=' 'sha256-amHRZeB8QQWcU77ymun563dhPiAJijevgl0S0prG/og=' 'sha256-eHr+dTCEh8lCHWaqKWAdqETVgEXGJu+LMo4vqQfkoVE=' 'sha256-ghcVQyFCQhQiAqbnqQSvnCRf9s3NyR7G4AQEKvlVvFA=' 'sha256-jLByLZrM39WckRsAjdyWZEzk0yOOHZiIIjoO14b6x5I=' 'sha256-jLP9cqisK65eEZx4ZZY8EpHGzeICrYfngdsa6Pb4v3w=' 'sha256-kLeCMaazVdzfTtbM7rsMF3UvK/8XrLZcvZpzT8RGHuc=' 'sha256-wYxHlCB64y9ML4rASaVx/f5y9Um7Vgq9ufrJX/SBL4c=' https://www.googletagmanager.com https://static.cloudflareinsights.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; upgrade-insecure-requests; frame-ancestors 'none';"
+  Header always set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://stats.g.doubleclick.net https://www.google.com https://www.google.com.co; script-src 'self' 'sha256-31fQF/g9KGmEnutu6M7cTHdK4cN5J5z5NRerO5mFMfQ=' 'sha256-6X8NPUozqbeUg5KzVI7vWHeHrJsGkHbuN2rfQKUtT4U=' 'sha256-6qE4uvX+SzyAaO9MBZfuaqnejYjwg52teNNjLuMh8zw=' 'sha256-7IZUTPOM6PyHWQioaBkb0q0x6HKmUcXC0htWIOInsG8=' 'sha256-KGxuWKIVuX7yu4QZEPnvIo5HFRtB0E0NAEL+LRatIv4=' 'sha256-Nxyl0BbYAZ7FftrChNpIq/c/gDqzAhl+bwg0muInjLw=' 'sha256-Q3rfAQ1DfRuRiuUNV/5srf+Bs6BujBzGwrAY3Ua5Pq4=' 'sha256-XKmHRi0eZ69gO3NIxb/325kcHRDQrsM5yCknJOep6SA=' 'sha256-ccdidiWItZ94WxjGhREv+BBSyx93LxNYllGaxcDHrmo=' 'sha256-k61TyGNN8QuQ338ncGPAbgRs0L72NeFRVKo4jwx7pBs=' 'sha256-t46xuqSlDbNVrRj9KV+NpF6Q9hDjSBrnTuBplIBFnIo=' 'sha256-wYxHlCB64y9ML4rASaVx/f5y9Um7Vgq9ufrJX/SBL4c=' https://www.googletagmanager.com https://static.cloudflareinsights.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; upgrade-insecure-requests; frame-ancestors 'none';"
 
   # Security Headers
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
   Header always set Cross-Origin-Opener-Policy "same-origin"
   Header always set Cross-Origin-Resource-Policy "same-origin"
-  Header always set X-XSS-Protection "1; mode=block"
+  Header always set X-XSS-Protection "0"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Permitted-Cross-Domain-Policies "none"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -92,15 +113,21 @@ ServerSignature Off
 
   # Hashed assets in _astro/ (JS, CSS, Fonts, Images)
   # Cache for 1 year since hashes change when content changes
-  <FilesMatch "\.(css|js|woff2|woff|webp|png|jpg|jpeg|gif|ico|svg|webmanifest)$">
+  <FilesMatch "\.(css|js|woff2|woff|webp|png|jpg|jpeg|gif|ico|svg)$">
     Header unset Cache-Control
     Header set Cache-Control "public, max-age=31536000, immutable"
     Header always set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 
-  # HTML pages
+  # Service Worker & Web Manifest MUST revalidate immediately so PWA updates propagate
+  <FilesMatch "^(sw\.js(\.(br|gz))?|site\.webmanifest(\.(br|gz))?)$">
+    Header unset Cache-Control
+    Header always set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # HTML pages, XML & TXT
   # Cache for 0 seconds (revalidate every time)
-  <FilesMatch "\.(html|xml|txt)$">
+  <FilesMatch "\.(html|xml|txt)(\.(br|gz))?$">
     Header unset Cache-Control
     Header set Cache-Control "public, max-age=0, must-revalidate"
     Header always set Cache-Control "public, max-age=0, must-revalidate"

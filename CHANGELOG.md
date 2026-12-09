@@ -6,6 +6,32 @@ El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1
 
 ---
 
+## [0.8.0] - 2026-12-09
+
+### 🚀 Optimización de Activos (-63% Build), PWA/Brotli, Accesibilidad WCAG 2.2 y Endurecimiento CI/CD
+
+- **Rendimiento, Compresión Brotli/Gzip y Optimización de Activos (`public/.htaccess`, `src/layouts/Layout.astro`, `src/styles/global.css`, `public/diplomas/`)**:
+  - Sincronizada la precarga LCP en `Layout.astro` mediante `getImage()` para coincidir 1:1 con el avatar WebP 400×400 de **9.2 KB** renderizado por `Hero.astro` (eliminando la precarga duplicada de 44 KB).
+  - Acotadas las fuentes variables auto-albergadas (`Inter` y `Space Grotesk`) únicamente a subsets `latin` y `latin-ext`, eliminando 6 archivos `.woff2` sin uso (cirílico, griego, vietnamita).
+  - Convertidos los 30 diplomas `.jpg` en `public/diplomas/` a `.webp` optimizado (**-78%**, de `6.91 MB` a `1.52 MB`) y eliminado el recurso huérfano `public/jatc-mobile.png` (`152 KB`), reduciendo el peso total de `dist/` de `11 MB` a **`4.1 MB` (-63%)**.
+  - Añadidas reglas `mod_rewrite` + `AddEncoding br`/`gzip` + `Vary: Accept-Encoding` en `.htaccess` para servir directamente los archivos `.br` y `.gz` pre-comprimidos por Vite.
+- **PWA, Service Worker y SEO 404 Real (`public/sw.js`, `public/site.webmanifest`, `public/.htaccess`, `src/pages/404.astro`)**:
+  - Refactorizado `public/sw.js` a funciones `async`/`await` planas (`precacheAssets`, `cleanupOldCaches`, `updateCacheInBackground`, `handleFetchRequest`) eliminando promesas flotantes y anidadas.
+  - Excluidos `sw.js` y `site.webmanifest` de la caché `immutable` de 1 año en `.htaccess`, aplicando `Cache-Control: no-cache, must-revalidate` para propagar actualizaciones del Service Worker.
+  - Completados los metadatos del manifiesto PWA (`id`, `name`, `short_name`, `description`, `start_url`, `scope`, iconos `any maskable`) en `public/site.webmanifest`.
+  - Configurado `ErrorDocument 404 /404.html` en `.htaccess` y rediseñada `src/pages/404.astro` como página 404 real bilingüe sin JS inline y con `noindex, nofollow` (evitando _soft-404_ en SEO).
+- **Accesibilidad WCAG 2.2, UX e Internacionalización (`Skills.astro`, `Projects.astro`, `Courses.astro`, `Contact.astro`, `Layout.astro`, `ThemeToggle.astro`, `src/i18n/ui.ts`)**:
+  - Renovado el filtro interactivo de `Skills.astro` con botones nativos `<button type="button">`, coincidencia semántica por `data-keywords` (resolviendo búsquedas compuestas como `Go (Golang)`, `C# (.NET Core)`, `Node.js (NestJS)`, etc.), barra de filtro activo con contador de coincidencias y botón para limpiar.
+  - Añadidos puntos clave de arquitectura localizados (ES/EN) y específicos por proyecto en el modal de `Projects.astro`, más atrapado de foco (_focus trap_ con `Tab`/`Shift+Tab`) en los modales de proyectos y diplomas.
+  - Corregido `<img id="modal-image">` en `Courses.astro` (sin `src=""` inicial, `loading="lazy"` y `alt` localizado), añadido soporte real de `prefers-color-scheme: dark`, `<meta name="theme-color">`, skip-link a `#main-content`, `aria-current="location"` en navegación desktop/móvil y anuncios `#sr-announcer` + `.catch(() => {})` al copiar enlaces.
+- **Dependencias, Seguridad y CI/CD (`package.json`, `pnpm-workspace.yaml`, `.github/workflows/*.yml`, `tests/sync.test.ts`)**:
+  - Migrado `eslint-plugin-jsx-a11y@6.10.2` a **`eslint-plugin-jsx-a11y-x@0.2.1`** con soporte nativo para ESLint v10, eliminando 103 dependencias transitivas heredadas y dejando `pnpm peers check` con **0 advertencias**.
+  - Actualizados **`pnpm@12.28.0`**, **Astro `v7.4.14`**, **ESLint `v10.16.0`**, **Prettier `v3.10.2`**, **Vitest `v5.1.2`** y depurado `minimumReleaseAgeExclude` en `pnpm-workspace.yaml`.
+  - Endurecido `.github/workflows/sftp-deploy.yml` ejecutando `pnpm build` antes de `pnpm test` para activar la verificación criptográfica de hashes CSP en CI y fijando `wlixcc/SFTP-Deploy-Action` al commit SHA inmutable (`a5ccb9c6211a94cc59404f0fdb2a9936a6dfee64`); añadido `persist-credentials: false` en `repo-metadata.yml`; actualizado `X-XSS-Protection` a `"0"` y `worker-src 'self'` en `.htaccess`.
+  - Incrementada la versión del proyecto a **`v0.8.0`** en `package.json`, comando `version` del CLI (`Hero.astro`), Open Graph/Twitter (`?v=0.8.0`), Service Worker (`jatc-portfolio-v0.8.0`), documentación y hashes CSP en `.htaccess`.
+
+---
+
 ## [0.7.2] - 2026-11-05
 
 ### ✨ Pulido de Interfaz, Micro-interacciones, Rendimiento CSS y Actualización de Dependencias

@@ -506,11 +506,17 @@ const t = useTranslations(lang);
 
 <script>
   const initContact = () => {
+    const contactSection = document.getElementById('contact');
+    if (!contactSection || contactSection.dataset.initialized === 'true') {
+      return;
+    }
+    contactSection.dataset.initialized = 'true';
+
     const isValidEmail = (email: string) =>
       /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
 
     // 1. Decode email on mount
-    const emailLinks = document.querySelectorAll('.email-link');
+    const emailLinks = contactSection.querySelectorAll('.email-link');
     emailLinks.forEach((link) => {
       const encoded = link.getAttribute('data-email');
       if (encoded) {
@@ -530,23 +536,17 @@ const t = useTranslations(lang);
     });
 
     // 2. Set up copy buttons
-    const copyBtns = document.querySelectorAll('.copy-value-btn');
+    const copyBtns = contactSection.querySelectorAll('.copy-value-btn');
     copyBtns.forEach((btn) => {
-      // Remove any existing listener to prevent duplicates on client routing changes
-      const newBtn = btn.cloneNode(true) as HTMLElement;
-      if (btn.parentNode) {
-        btn.parentNode.replaceChild(newBtn, btn);
-      }
-
-      newBtn.addEventListener('click', (e) => {
+      btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
 
         let valueToCopy = '';
-        const copyType = newBtn.getAttribute('data-copy-type');
+        const copyType = btn.getAttribute('data-copy-type');
 
         if (copyType === 'email') {
-          const emailLink = document.querySelector('.email-link');
+          const emailLink = contactSection.querySelector('.email-link');
           const encoded = emailLink ? emailLink.getAttribute('data-email') : '';
           if (encoded) {
             try {
@@ -565,27 +565,36 @@ const t = useTranslations(lang);
         }
 
         if (valueToCopy) {
-          navigator.clipboard.writeText(valueToCopy).then(() => {
-            newBtn.classList.add('copied');
-            const tooltip = newBtn.querySelector('.tooltip');
-            const originalText = tooltip ? tooltip.textContent : '';
-            if (tooltip) {
-              tooltip.textContent =
-                newBtn.getAttribute('data-copied-text') || 'Copied!';
-            }
-
-            setTimeout(() => {
-              newBtn.classList.remove('copied');
+          navigator.clipboard
+            ?.writeText(valueToCopy)
+            .then(() => {
+              btn.classList.add('copied');
+              const tooltip = btn.querySelector('.tooltip');
+              const originalText = tooltip ? tooltip.textContent : '';
+              const copiedText =
+                btn.getAttribute('data-copied-text') || 'Copied!';
               if (tooltip) {
-                tooltip.textContent = originalText;
+                tooltip.textContent = copiedText;
               }
-            }, 2000);
-          });
+              const announcer = document.getElementById('sr-announcer');
+              if (announcer) announcer.textContent = copiedText;
+
+              setTimeout(() => {
+                btn.classList.remove('copied');
+                if (tooltip) {
+                  tooltip.textContent = originalText;
+                }
+              }, 2000);
+            })
+            .catch(() => {});
         }
       });
     });
   };
 
-  document.addEventListener('DOMContentLoaded', initContact);
-  document.addEventListener('astro:page-load', initContact);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initContact);
+  } else {
+    initContact();
+  }
 </script>

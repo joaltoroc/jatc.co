@@ -66,15 +66,30 @@ export const ui = {
     'projects.githubHelpers.tagline': 'Microservicio Open Source & Cliente Web',
     'projects.githubHelpers.desc':
       'Microservicio y cliente web desarrollado en Node.js con TypeScript. Permite consultar en tiempo real las estadísticas generales y la distribución de lenguajes de cualquier usuario de GitHub, generando tarjetas vectoriales (SVG) listas para incrustar directamente en tu archivo README.md.',
+    'projects.githubHelpers.h1':
+      'Clean Architecture desacoplada con API REST en Node.js, Express y TypeScript',
+    'projects.githubHelpers.h2':
+      'Generación dinámica de tarjetas SVG con caché optimizada y persistencia en PostgreSQL',
+    'projects.githubHelpers.h3':
+      'Contenedorizado en Docker con pruebas unitarias automatizadas en Vitest',
     'projects.jatcPortfolio.title':
       'JATC.co - Personal Portfolio & Web Platform',
     'projects.jatcPortfolio.tagline':
       'Portafolio Web de Alto Rendimiento & PWA',
     'projects.jatcPortfolio.desc':
       'Sitio web profesional de alto rendimiento construido con Astro v7, TypeScript, LightningCSS y Clean Architecture. Cuenta con soporte bilingüe (ES/EN), modo claro/oscuro con persistencia, compresión Brotli/Gzip, optimización LCP de fuentes e imágenes, accesibilidad WCAG 2.2, directivas estrictas de seguridad CSP y 0 vulnerabilidades.',
+    'projects.jatcPortfolio.h1':
+      'Generación estática (SSG) en Astro v7 con LightningCSS y pre-compresión Brotli/Gzip',
+    'projects.jatcPortfolio.h2':
+      'Seguridad DevSecOps: CSP estricta con hashes SHA-256 verificados en CI y 0 vulnerabilidades',
+    'projects.jatcPortfolio.h3':
+      'Accesibilidad WCAG 2.2, i18n bilingüe (ES/EN), PWA offline y optimización LCP',
 
     // Skills
     'skills.filterTitle': 'Filtrar experiencias y proyectos con {skill}',
+    'skills.activeFilterLabel': 'Filtrando por:',
+    'skills.clearFilter': 'Limpiar filtro',
+    'skills.matchesCount': '{count} coincidencias',
 
     // Contact
     'contact.title': 'Contacto',
@@ -112,6 +127,7 @@ export const ui = {
     'courses.credentialLabel':
       'Ver credencial de {title} (abre en una nueva pestaña)',
     'courses.modalTitle': 'Detalles del Diploma',
+    'courses.modalImageAlt': 'Diploma de certificación',
     'test.fallbackOnlyEs': 'Solo Español',
   },
   en: {
@@ -169,14 +185,29 @@ export const ui = {
     'projects.githubHelpers.tagline': 'Open Source Microservice & Web Client',
     'projects.githubHelpers.desc':
       'Microservice and web client built with Node.js and TypeScript. It allows real-time querying of general statistics and language distribution for any GitHub user, generating vector (SVG) cards ready to embed directly into your README.md file.',
+    'projects.githubHelpers.h1':
+      'Decoupled Clean Architecture with Node.js, Express, and TypeScript REST API',
+    'projects.githubHelpers.h2':
+      'Dynamic SVG card generation with response caching and PostgreSQL persistence',
+    'projects.githubHelpers.h3':
+      'Containerized with Docker and backed by automated Vitest unit tests',
     'projects.jatcPortfolio.title':
       'JATC.co - Personal Portfolio & Web Platform',
     'projects.jatcPortfolio.tagline': 'High-Performance Web Portfolio & PWA',
     'projects.jatcPortfolio.desc':
       'High-performance personal portfolio and web site built with Astro v7, TypeScript, LightningCSS, and Clean Architecture. Features bilingual support (ES/EN), dark/light mode with persistence, Brotli/Gzip compression, font & image LCP optimization, WCAG 2.2 accessibility, strict CSP security directives, and 0 vulnerabilities.',
+    'projects.jatcPortfolio.h1':
+      'Static Site Generation (SSG) with Astro v7, LightningCSS, and Brotli/Gzip pre-compression',
+    'projects.jatcPortfolio.h2':
+      'DevSecOps hardening: strict SHA-256 CSP hashes verified in CI and zero vulnerabilities',
+    'projects.jatcPortfolio.h3':
+      'WCAG 2.2 accessibility, bilingual i18n (ES/EN), offline PWA, and LCP optimization',
 
     // Skills
     'skills.filterTitle': 'Filter experience and projects by {skill}',
+    'skills.activeFilterLabel': 'Filtering by:',
+    'skills.clearFilter': 'Clear filter',
+    'skills.matchesCount': '{count} matches',
 
     // Contact
     'contact.title': 'Contact',
@@ -214,5 +245,6 @@ export const ui = {
     'courses.credentialLabel':
       'View credential for {title} (opens in a new tab)',
     'courses.modalTitle': 'Diploma Details',
+    'courses.modalImageAlt': 'Certification diploma',
   },
 } as const;

@@ -5,164 +5,160 @@ import { getLangFromUrl, useTranslations } from '../i18n/utils';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const skillCategoriesEs = [
+interface SkillItem {
+  label: string;
+  keywords: string[];
+}
+
+interface SkillCategory {
+  titleEs: string;
+  titleEn: string;
+  skills: SkillItem[];
+}
+
+const skillCategoriesData: SkillCategory[] = [
   {
-    title: 'Seguridad & DevSecOps',
+    titleEs: 'Seguridad & DevSecOps',
+    titleEn: 'Security & DevSecOps',
     skills: [
-      'OWASP Top 10',
-      'Pentesting',
-      'Secure SDLC',
-      'SAST/DAST (SonarCloud)',
-      'Threat Modeling',
-      'IAM (OAuth2/JWT)',
-      'Compliance (KYC/KYB)',
+      { label: 'OWASP Top 10', keywords: ['owasp'] },
+      { label: 'Pentesting', keywords: ['pentest', 'owasp', 'devsecops'] },
+      {
+        label: 'Secure SDLC',
+        keywords: ['devsecops', 'sdlc', 'sast', 'owasp'],
+      },
+      {
+        label: 'SAST/DAST (SonarCloud)',
+        keywords: ['sast', 'dast', 'sonarcloud'],
+      },
+      {
+        label: 'Threat Modeling',
+        keywords: ['threat', 'owasp', 'devsecops', 'seguridad', 'security'],
+      },
+      {
+        label: 'IAM (OAuth2/JWT)',
+        keywords: ['oauth', 'jwt', 'iam', 'active directory'],
+      },
+      { label: 'Compliance (KYC/KYB)', keywords: ['kyc', 'kyb', 'compliance'] },
     ],
   },
   {
-    title: 'Arquitectura & Nube',
+    titleEs: 'Arquitectura & Nube',
+    titleEn: 'Architecture & Cloud',
     skills: [
-      'Cloud Architecture (Azure/AWS)',
-      'Terraform (IaC)',
-      'Kubernetes (K8s)',
-      'Docker',
-      'CI/CD (GitHub Actions / GitLab CI)',
-      'Clean Architecture',
-      'Event-Driven Architecture (EDA)',
+      {
+        label: 'Cloud Architecture (Azure/AWS)',
+        keywords: ['azure', 'aws', 'cloud'],
+      },
+      { label: 'Terraform (IaC)', keywords: ['terraform', 'iac'] },
+      { label: 'Kubernetes (K8s)', keywords: ['kubernetes', 'k8s', 'docker'] },
+      { label: 'Docker', keywords: ['docker'] },
+      {
+        label: 'CI/CD (GitHub Actions / GitLab CI)',
+        keywords: ['ci/cd', 'github', 'gitlab', 'azure devops'],
+      },
+      {
+        label: 'Clean Architecture',
+        keywords: ['clean architecture', 'arquitectura', 'architecture'],
+      },
+      {
+        label: 'Event-Driven Architecture (EDA)',
+        keywords: ['kafka', 'event', 'microservices', 'microservicios'],
+      },
     ],
   },
   {
-    title: 'Desarrollo Backend',
+    titleEs: 'Desarrollo Backend',
+    titleEn: 'Backend Development',
     skills: [
-      'Go (Golang)',
-      'C# (.NET Core)',
-      'Node.js (NestJS)',
-      'Microservices',
-      'REST APIs',
-      'gRPC',
-      'PHP',
+      { label: 'Go (Golang)', keywords: ['golang', 'go'] },
+      { label: 'C# (.NET Core)', keywords: ['c#', '.net', 'asp.net'] },
+      { label: 'Node.js (NestJS)', keywords: ['node.js', 'nestjs', 'express'] },
+      {
+        label: 'Microservices',
+        keywords: ['microservices', 'microservicios', 'microservice'],
+      },
+      { label: 'REST APIs', keywords: ['api', 'rest', 'express', 'nestjs'] },
+      { label: 'gRPC', keywords: ['grpc', 'golang', 'microservices'] },
+      { label: 'PHP', keywords: ['php'] },
     ],
   },
   {
-    title: 'Bases de Datos & Data',
+    titleEs: 'Bases de Datos & Data',
+    titleEn: 'Databases & Data',
     skills: [
-      'SQL Server',
-      'MongoDB',
-      'MySQL',
-      'Redis',
-      'Apache Kafka',
-      'Elasticsearch',
-      'BigQuery',
+      { label: 'SQL Server', keywords: ['sql server', 'ssrs'] },
+      { label: 'MongoDB', keywords: ['mongodb'] },
+      { label: 'MySQL', keywords: ['mysql'] },
+      { label: 'Redis', keywords: ['redis', 'caching', 'caché'] },
+      { label: 'Apache Kafka', keywords: ['kafka'] },
+      { label: 'Elasticsearch', keywords: ['elasticsearch'] },
+      { label: 'BigQuery', keywords: ['bigquery'] },
     ],
   },
   {
-    title: 'Front-End & Mobile',
+    titleEs: 'Front-End & Mobile',
+    titleEn: 'Front-End & Mobile',
     skills: [
-      'React',
-      'React Native',
-      'Next.js',
-      'NuxtJS',
-      'Vue.js',
-      'Astro',
-      'TypeScript',
-      'Tailwind CSS',
+      { label: 'React', keywords: ['react'] },
+      { label: 'React Native', keywords: ['react native'] },
+      { label: 'Next.js', keywords: ['next.js'] },
+      { label: 'NuxtJS', keywords: ['nuxtjs', 'nuxt'] },
+      { label: 'Vue.js', keywords: ['vue', 'nuxtjs'] },
+      { label: 'Astro', keywords: ['astro'] },
+      { label: 'TypeScript', keywords: ['typescript'] },
+      { label: 'Tailwind CSS', keywords: ['tailwind'] },
     ],
   },
 ];
-
-const skillCategoriesEn = [
-  {
-    title: 'Security & DevSecOps',
-    skills: [
-      'OWASP Top 10',
-      'Pentesting',
-      'Secure SDLC',
-      'SAST/DAST (SonarCloud)',
-      'Threat Modeling',
-      'IAM (OAuth2/JWT)',
-      'Compliance (KYC/KYB)',
-    ],
-  },
-  {
-    title: 'Architecture & Cloud',
-    skills: [
-      'Cloud Architecture (Azure/AWS)',
-      'Terraform (IaC)',
-      'Kubernetes (K8s)',
-      'Docker',
-      'CI/CD (GitHub Actions / GitLab CI)',
-      'Clean Architecture',
-      'Event-Driven Architecture (EDA)',
-    ],
-  },
-  {
-    title: 'Backend Development',
-    skills: [
-      'Go (Golang)',
-      'C# (.NET Core)',
-      'Node.js (NestJS)',
-      'Microservices',
-      'REST APIs',
-      'gRPC',
-      'PHP',
-    ],
-  },
-  {
-    title: 'Databases & Data',
-    skills: [
-      'SQL Server',
-      'MongoDB',
-      'MySQL',
-      'Redis',
-      'Apache Kafka',
-      'Elasticsearch',
-      'BigQuery',
-    ],
-  },
-  {
-    title: 'Front-End & Mobile',
-    skills: [
-      'React',
-      'React Native',
-      'Next.js',
-      'NuxtJS',
-      'Vue.js',
-      'Astro',
-      'TypeScript',
-      'Tailwind CSS',
-    ],
-  },
-];
-
-const skillCategories = lang === 'en' ? skillCategoriesEn : skillCategoriesEs;
 ---
 
-<section id="skills" class="skills-section">
+<section
+  id="skills"
+  class="skills-section"
+  data-matches-template={t('skills.matchesCount')}
+>
   <div class="container">
     <div class="section-header">
       <h2 class="section-title">{t('skills.title')}</h2>
       <div class="section-line"></div>
     </div>
 
+    <div
+      id="skills-filter-bar"
+      class="skills-filter-bar glass"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      <span class="filter-bar-text">
+        {t('skills.activeFilterLabel')}{' '}
+        <strong id="skills-active-name"></strong>{' '}
+        <span id="skills-active-count" class="filter-count"></span>
+      </span>
+      <button type="button" id="skills-clear-btn" class="filter-clear-btn">
+        {t('skills.clearFilter')}
+      </button>
+    </div>
+
     <div class="skills-grid">
-      {skillCategories.map((category) => (
+      {skillCategoriesData.map((category) => (
         <div class="skill-category glass">
-          <h3 class="category-title">{category.title}</h3>
+          <h3 class="category-title">
+            {lang === 'en' ? category.titleEn : category.titleEs}
+          </h3>
           <div class="skills-tags">
             {category.skills.map((skill) => (
-              <span
+              <button
+                type="button"
                 class="skill-tag"
-                data-skill={skill}
-                role="button"
-                tabindex="0"
+                data-skill={skill.label}
+                data-keywords={skill.keywords.join(',')}
                 aria-pressed="false"
-                title={
-                  lang === 'en'
-                    ? `Filter experience and projects by ${skill}`
-                    : `Filtrar experiencias y proyectos con ${skill}`
-                }
+                title={t('skills.filterTitle').replace('{skill}', skill.label)}
               >
-                {skill}
-              </span>
+                {skill.label}
+              </button>
             ))}
           </div>
         </div>
@@ -188,6 +184,59 @@ const skillCategories = lang === 'en' ? skillCategoriesEn : skillCategoriesEs;
     flex: 1;
     height: 1px;
     background: linear-gradient(90deg, var(--border-light), transparent);
+  }
+
+  .skills-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-6);
+    margin-bottom: var(--space-8);
+    border-radius: 1rem;
+    border: 1px solid var(--accent-primary);
+    background: var(--card-bg);
+  }
+
+  .skills-filter-bar[hidden] {
+    display: none;
+  }
+
+  .filter-bar-text {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+
+  .filter-count {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-left: 0.25rem;
+  }
+
+  .filter-clear-btn {
+    padding: 0.45rem 0.95rem;
+    min-height: 44px;
+    border-radius: 0.6rem;
+    border: 1px solid var(--border-light);
+    background: var(--surface-light);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      transform 160ms var(--ease-out);
+  }
+
+  .filter-clear-btn:hover {
+    border-color: var(--accent-primary);
+    background: var(--tag-hover-bg);
+  }
+
+  .filter-clear-btn:active {
+    transform: scale(0.96);
   }
 
   .skills-grid {
@@ -237,6 +286,7 @@ const skillCategories = lang === 'en' ? skillCategoriesEn : skillCategoriesEs;
     color: var(--tag-color);
     padding: 0.5rem 1rem;
     border-radius: 8px;
+    font-family: inherit;
     font-size: 0.9rem;
     font-weight: 500;
     cursor: pointer;
@@ -264,20 +314,51 @@ const skillCategories = lang === 'en' ? skillCategoriesEn : skillCategoriesEs;
   .skill-tag.active {
     box-shadow: 0 0 12px var(--accent-primary);
   }
+
+  @media print {
+    .skills-filter-bar {
+      display: none !important;
+    }
+  }
 </style>
 
 <script>
   const initSkillFilter = () => {
-    const skillTags = document.querySelectorAll('.skill-tag');
-    const expCards = document.querySelectorAll('.timeline-item');
-    const projectCards = document.querySelectorAll('.project-card');
+    const section = document.getElementById('skills');
+    if (!section || section.dataset.initialized === 'true') return;
+    section.dataset.initialized = 'true';
+
+    const skillTags = section.querySelectorAll<HTMLButtonElement>('.skill-tag');
+    const expCards = document.querySelectorAll<HTMLElement>('.timeline-item');
+    const projectCards =
+      document.querySelectorAll<HTMLElement>('.project-card');
+    const filterBar = document.getElementById('skills-filter-bar');
+    const activeNameEl = document.getElementById('skills-active-name');
+    const activeCountEl = document.getElementById('skills-active-count');
+    const clearBtn = document.getElementById('skills-clear-btn');
+    const matchesTemplate =
+      section.getAttribute('data-matches-template') || '{count} matches';
 
     let activeSkill: string | null = null;
 
-    const filterAll = (skill: string | null) => {
-      activeSkill = skill;
+    const escapeRegex = (str: string) =>
+      str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+    const matchesKeywords = (text: string, keywords: string[]) =>
+      keywords.some((kw) => {
+        if (kw.length <= 3 && /^[a-z0-9]+$/i.test(kw)) {
+          return new RegExp(
+            `(^|[^a-z0-9])${escapeRegex(kw)}([^a-z0-9]|$)`,
+            'i'
+          ).test(text);
+        }
+        return text.includes(kw);
+      });
+
+    const filterAll = (skill: string | null, keywords: string[] = []) => {
+      activeSkill = skill;
       const isEn = document.documentElement.lang === 'en';
+
       skillTags.forEach((tag) => {
         const isActive = Boolean(
           skill &&
@@ -287,69 +368,77 @@ const skillCategories = lang === 'en' ? skillCategoriesEn : skillCategoriesEs;
         tag.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
 
-      const announcer = document.getElementById('sr-announcer');
-      if (announcer) {
-        announcer.textContent = skill
-          ? isEn
-            ? `Filtered portfolio by ${skill}`
-            : `Portafolio filtrado por ${skill}`
-          : isEn
+      if (!skill) {
+        expCards.forEach((card) => (card.style.opacity = '1'));
+        projectCards.forEach((card) => (card.style.opacity = '1'));
+        if (filterBar) filterBar.hidden = true;
+        const announcer = document.getElementById('sr-announcer');
+        if (announcer) {
+          announcer.textContent = isEn
             ? 'Skill filters cleared'
             : 'Filtros de habilidades limpiados';
-      }
-
-      if (!skill) {
-        expCards.forEach((card) => ((card as HTMLElement).style.opacity = '1'));
-        projectCards.forEach(
-          (card) => ((card as HTMLElement).style.opacity = '1')
-        );
+        }
         return;
       }
 
-      const term = skill.toLowerCase();
+      const terms =
+        keywords.length > 0
+          ? keywords.map((k) => k.trim().toLowerCase()).filter(Boolean)
+          : [skill.toLowerCase()];
 
-      expCards.forEach((card) => {
-        const text = card.textContent?.toLowerCase() || '';
-        (card as HTMLElement).style.opacity = text.includes(term)
-          ? '1'
-          : '0.25';
-      });
+      let matches = 0;
+      const applyToCards = (cards: NodeListOf<HTMLElement>) => {
+        cards.forEach((card) => {
+          const text = (card.textContent || '').toLowerCase();
+          const matched = matchesKeywords(text, terms);
+          card.style.opacity = matched ? '1' : '0.25';
+          if (matched) matches += 1;
+        });
+      };
 
-      projectCards.forEach((card) => {
-        const text = card.textContent?.toLowerCase() || '';
-        (card as HTMLElement).style.opacity = text.includes(term)
-          ? '1'
-          : '0.25';
-      });
+      applyToCards(expCards);
+      applyToCards(projectCards);
+
+      if (filterBar && activeNameEl && activeCountEl) {
+        activeNameEl.textContent = skill;
+        activeCountEl.textContent = `(${matchesTemplate.replace('{count}', String(matches))})`;
+        filterBar.hidden = false;
+      }
+
+      const announcer = document.getElementById('sr-announcer');
+      if (announcer) {
+        announcer.textContent = isEn
+          ? `Filtered portfolio by ${skill}: ${matches} matches`
+          : `Portafolio filtrado por ${skill}: ${matches} coincidencias`;
+      }
     };
 
     skillTags.forEach((tag) => {
-      const handleSelect = () => {
+      tag.addEventListener('click', () => {
         const skill = tag.getAttribute('data-skill');
         if (!skill) return;
         if (activeSkill === skill) {
           filterAll(null);
         } else {
-          filterAll(skill);
+          const rawKeywords = tag.getAttribute('data-keywords') || '';
+          const keywords = rawKeywords
+            .split(',')
+            .map((k) => k.trim())
+            .filter(Boolean);
+          filterAll(skill, keywords);
           document
             .getElementById('experience')
             ?.scrollIntoView({ behavior: 'smooth' });
         }
-      };
-
-      tag.addEventListener('click', handleSelect);
-      tag.addEventListener('keydown', (e: Event) => {
-        if (
-          (e as KeyboardEvent).key === 'Enter' ||
-          (e as KeyboardEvent).key === ' '
-        ) {
-          e.preventDefault();
-          handleSelect();
-        }
       });
     });
+
+    clearBtn?.addEventListener('click', () => filterAll(null));
   };
 
-  document.addEventListener('DOMContentLoaded', initSkillFilter);
-  document.addEventListener('astro:page-load', initSkillFilter);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSkillFilter);
+  } else {
+    initSkillFilter();
+  }
 </script>
