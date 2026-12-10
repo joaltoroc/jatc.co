@@ -106,7 +106,7 @@ export const ui = {
     // SEO
     'seo.description': `Portafolio de John Alexander Toro Cortés. Gerente de Desarrollo en el Sector Bancario, Especialista en Seguridad de la Información y Technical Lead con +${experienceYears} años de trayectoria en liderazgo de ingeniería, Cloud y DevSecOps.`,
     'seo.keywords':
-      'Gerente de Desarrollo, Development Manager, Sector Bancario, Banking, Technical Lead, Tech Lead, Especialista en Seguridad de la Información, Cybersecurity Specialist, DevSecOps, Engineering Manager, Clean Architecture, Arquitectura Cloud, Golang, C#, .NET, TypeScript, AWS, Azure, Fintech, JATC',
+      'Gerente de Desarrollo, Development Manager, Sector Bancario, Banking, Technical Lead, Tech Lead, Especialista en Seguridad de la Información, Cybersecurity Specialist, DevSecOps, ISO/IEC 42001, AI Governance, Lead Auditor, Prompt Engineering, n8n, Engineering Manager, Clean Architecture, Arquitectura Cloud, Golang, C#, .NET, TypeScript, PostgreSQL, AWS, Azure, Azure DevOps, Fintech, JATC',
 
     // Actions & Modal A11y
     'action.copyLink': 'Copiar link',
@@ -227,7 +227,7 @@ export const ui = {
     // SEO
     'seo.description': `Portfolio of John Alexander Toro Cortés. Banking Development Manager, Information Security Specialist, and Technical Lead with ${experienceYears}+ years in engineering leadership, Cloud architecture, and DevSecOps.`,
     'seo.keywords':
-      'Development Manager, Gerente de Desarrollo, Banking, Fintech, Technical Lead, Tech Lead, Information Security Specialist, Cybersecurity Specialist, DevSecOps, Engineering Manager, Clean Architecture, Cloud Architecture, Golang, C#, .NET, TypeScript, AWS, Azure, JATC',
+      'Development Manager, Gerente de Desarrollo, Banking, Fintech, Technical Lead, Tech Lead, Information Security Specialist, Cybersecurity Specialist, DevSecOps, ISO/IEC 42001, AI Governance, Lead Auditor, Prompt Engineering, n8n, Engineering Manager, Clean Architecture, Cloud Architecture, Golang, C#, .NET, TypeScript, PostgreSQL, AWS, Azure, Azure DevOps, JATC',
 
     // Actions & Modal A11y
     'action.copyLink': 'Copy link to this section',

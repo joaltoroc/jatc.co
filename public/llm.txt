@@ -15,11 +15,12 @@
 
 ## Technical Skills
 
-- **Security & DevSecOps:** OWASP Top 10, Pentesting, Secure SDLC, SAST/DAST (SonarCloud), Threat Modeling, IAM (OAuth2/JWT), Compliance (KYC/KYB).
-- **Architecture & Cloud:** Cloud Architecture (Azure/AWS), Terraform (IaC), Kubernetes (K8s), Docker, CI/CD (GitHub Actions / GitLab CI), Clean Architecture, Event-Driven Architecture (EDA).
-- **Backend Development:** Go (Golang), C# (.NET Core), Node.js (NestJS), Microservices, REST APIs, gRPC, PHP, VB.NET.
-- **Databases & Data:** SQL Server, MongoDB, MySQL, Redis, Apache Kafka, Elasticsearch, BigQuery.
-- **Front-End & Mobile:** React, React Native, Next.js, NuxtJS, Vue.js, Astro, TypeScript, Tailwind CSS, Android, Xamarin.
+- **Security & DevSecOps:** OWASP Top 10, Pentesting, Secure SDLC, SAST/DAST (SonarCloud), Threat Modeling, IAM (OAuth2/JWT), Compliance (KYC/KYB), CSP & Web Hardening, Cybersecurity Awareness (CAPC).
+- **AI, Governance & Leadership:** ISO/IEC 42001:2023 (Lead & Internal Auditor), AI-Assisted Engineering (Claude Code), Prompt Engineering, Workflow Automation (n8n Self-Hosted), Engineering Leadership & Strategy, Agile & Scrum (SFPC).
+- **Architecture & Cloud:** Cloud Architecture (Azure/AWS), Terraform (IaC), Kubernetes (K8s), Docker, CI/CD (GitHub Actions / GitLab CI / Azure DevOps), Clean Architecture, Event-Driven Architecture (EDA), Enterprise Integrations (Salesforce / Celigo).
+- **Backend Development:** Go (Golang), C# (.NET Core), Node.js (NestJS), Microservices, REST APIs, gRPC, Testing & QA (Vitest), PHP, VB.NET.
+- **Databases & Data:** PostgreSQL, SQL Server, MongoDB, MySQL, Redis, Couchbase, Apache Kafka, Elasticsearch, BigQuery.
+- **Front-End & Mobile:** React, React Native, Next.js, NuxtJS, Vue.js, Astro, TypeScript, Tailwind CSS, PWA & WCAG 2.2, Android, Xamarin.
 
 ## Professional Experience
 
@@ -94,6 +95,14 @@
 - **Specialization in Information Security** | Politécnico Grancolombiano (2018 – 2019)
 - **Systems Engineering** | Instituto Tecnológico Metropolitano (2009 – 2014)
 - **Information Systems Technology** | Instituto Tecnológico Metropolitano (2005 – 2009)
+
+## Featured Certifications
+
+- **ISO/IEC 42001:2023 Lead Auditor Professional Certification (I42001LA)** | CertiProf (Dec 2026 – Dec 2029)
+- **ISO/IEC 42001:2023 Internal Auditor Professional Certification (I42001IA)** | CertiProf (Dec 2026 – Dec 2029)
+- **Cybersecurity Awareness Professional Certification (CAPC)** | CertiProf (Dec 2026 – Dec 2027)
+- **Pentest Diploma** | Edutin Academy (Jan 2024)
+- **Scrum Foundation Professional Certificate (SFPC)** | CertiProf (Mar 2020)
 
 ## Languages
 
