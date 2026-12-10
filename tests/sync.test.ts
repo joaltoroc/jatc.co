@@ -58,7 +58,7 @@ describe('Repository Version & Security Synchronization', () => {
       'utf-8'
     );
     const contextContent = fs.readFileSync(
-      path.join(rootDir, 'context.md'),
+      path.join(rootDir, 'CONTEXT.md'),
       'utf-8'
     );
     const adrContent = fs.readFileSync(path.join(rootDir, 'ADR.md'), 'utf-8');

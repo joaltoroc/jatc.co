@@ -103,7 +103,7 @@ El desarrollo de este portafolio se rige por tres pilares fundamentales:
 
 ### Optimización y Compilación de Scripts del Cliente
 
-- **Decisión**: Remover la directiva `is:inline` de todos los scripts interactivos de componentes del cliente ([ThemeToggle.astro](file:///Users/joaltoroc/Code/joaltoroc/jatc.co/src/components/ThemeToggle.astro), [ScrollToTop.astro](file:///Users/joaltoroc/Code/joaltoroc/jatc.co/src/components/ScrollToTop.astro), [Contact.astro](file:///Users/joaltoroc/Code/joaltoroc/jatc.co/src/components/Contact.astro), [Courses.astro](file:///Users/joaltoroc/Code/joaltoroc/jatc.co/src/components/Courses.astro), [Hero.astro](file:///Users/joaltoroc/Code/joaltoroc/jatc.co/src/components/Hero.astro) y [Header.astro](file:///Users/joaltoroc/Code/joaltoroc/jatc.co/src/components/Header.astro)), permitiendo que Astro y Vite los procesen de forma unificada.
+- **Decisión**: Remover la directiva `is:inline` de todos los scripts interactivos de componentes del cliente ([ThemeToggle.astro](./src/components/ThemeToggle.astro), [ScrollToTop.astro](./src/components/ScrollToTop.astro), [Contact.astro](./src/components/Contact.astro), [Courses.astro](./src/components/Courses.astro), [Hero.astro](./src/components/Hero.astro) y [Header.astro](./src/components/Header.astro)), permitiendo que Astro y Vite los procesen de forma unificada.
 - **Consecuencia**: Todo el JS del cliente ahora se compila, minimiza y optimiza, reduciendo el tamaño del DOM en el HTML final y asegurando firmas hash deterministas para el cumplimiento estricto de CSP.
 
 ### Animaciones Compuestas para PageSpeed
@@ -113,5 +113,5 @@ El desarrollo de este portafolio se rige por tres pilares fundamentales:
 
 ### Integración Nativa de `robots.txt` en `astro.config.mjs`
 
-- **Decisión**: Reemplazar el paquete externo `astro-robots-txt@1.0.0` por una integración nativa de Astro definida en [`astro.config.mjs`](file:///Users/joaltoroc/Code/joaltoroc/jatc.co/astro.config.mjs) mediante el hook `astro:build:done`.
+- **Decisión**: Reemplazar el paquete externo `astro-robots-txt@1.0.0` por una integración nativa de Astro definida en [`astro.config.mjs`](./astro.config.mjs) mediante el hook `astro:build:done`.
 - **Justificación**: `astro-robots-txt` se encontraba sin mantenimiento y anclado a `zod@^3.22.2` (afectado por `GHSA-mrhx-c7xc-m3w5` e incompatible con el entrypoint principal de Zod v4). La integración nativa genera exactamente el mismo `robots.txt` sin introducir dependencias transitivas innecesarias.

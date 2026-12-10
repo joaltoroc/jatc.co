@@ -48,14 +48,14 @@ El proyecto prioriza el rendimiento bruto, la seguridad en la cadena de suminist
 - **Tipografías locales optimizadas (Self-Hosted):** Fuentes variables `Inter` y `Space Grotesk` acotadas estrictamente a subsets `latin` + `latin-ext` (sin subsets cirílicos/griegos/vietnamitas) con precarga prioritaria (`fetchpriority="high"`), `font-display: swap` y ajuste métrico (`size-adjust`) sobre fallbacks locales (`Arial`) para eliminar cambios de diseño acumulados (**CLS = 0**).
 - **Optimización LCP, Diplomas WebP y GPU Compositing:**
   - Precarga sincronizada mediante `getImage()` que coincide 1:1 con el `.webp` redimensionado (400×400) de la imagen de perfil en `Hero.astro`, y conversión de todos los diplomas en `public/diplomas/` a formato `.webp` optimizado (-70% peso total).
-  - Desacoplamiento de lecturas geométricas (`scrollHeight`, `scrollY`) y escrituras DOM con `requestAnimationFrame()` en [`Hero.astro`](file:///Users/joaltoroc/Code/joaltoroc/jatc.co/src/components/Hero.astro) y [`ScrollToTop.astro`](file:///Users/joaltoroc/Code/joaltoroc/jatc.co/src/components/ScrollToTop.astro) para evitar _Forced Reflows_.
+  - Desacoplamiento de lecturas geométricas (`scrollHeight`, `scrollY`) y escrituras DOM con `requestAnimationFrame()` en [`Hero.astro`](./src/components/Hero.astro) y [`ScrollToTop.astro`](./src/components/ScrollToTop.astro) para evitar _Forced Reflows_.
   - Animaciones del cursor de la terminal CLI compuestas por GPU (`opacity`) para eliminar repintados en el hilo principal.
 - **Carga diferida de Analítica:** Google Tag Manager se inyecta únicamente tras la primera interacción real del usuario o después de 10 segundos de inactividad.
 
 ### 🛡️ Seguridad Avanzada (DevSecOps & Hardening)
 
 - **Content Security Policy (CSP) con Verificación Automatizada de Hashes:**
-  - Directiva `Content-Security-Policy` estricta en [`public/.htaccess`](file:///Users/joaltoroc/Code/joaltoroc/jatc.co/public/.htaccess) sin `unsafe-inline` en `script-src`, autorizando únicamente hashes criptográficos `sha256-...` exactos de los scripts compilados.
+  - Directiva `Content-Security-Policy` estricta en [`public/.htaccess`](./public/.htaccess) sin `unsafe-inline` en `script-src`, autorizando únicamente hashes criptográficos `sha256-...` exactos de los scripts compilados.
   - **Validación automática en Vitest (`tests/sync.test.ts`):** Verifica en cada ejecución que todos los `<script>` del HTML compilado en `dist/` coincidan exactamente 1:1 con los hashes declarados en `.htaccess` (sin hashes faltantes ni huérfanos).
 - **Cabeceras HTTP de Seguridad y Anti-Fingerprinting:** Configuración con `Header always set` de `Strict-Transport-Security` (HSTS con `preload`), `Cross-Origin-Opener-Policy` (`same-origin`), `Cross-Origin-Resource-Policy` (`same-origin`), `X-Content-Type-Options` (`nosniff`), `X-Permitted-Cross-Domain-Policies` (`none`), `X-Frame-Options` (`DENY`), `frame-ancestors 'none'`, `Permissions-Policy` extendida (bloqueando `payment`, `usb`, sensores y `browsing-topics`), supresión de `X-Powered-By` / `ServerSignature Off` y eliminación de `<meta name="generator">` para evitar fingerprinting de versiones.
 - **Sanitización DOM y Aislamiento de Service Worker:** Cero asignaciones `innerHTML` en scripts de cliente (construcción DOM mediante `createElementNS`), validación estricta de protocolos (`https:`), rutas locales (`/diplomas/`) y formato de email antes de inyectar atributos `href`/`src`, y restricción del Service Worker (`public/sw.js`) exclusivamente a respuestas `basic` del mismo origen (`same-origin`) para prevenir _cache poisoning_.
@@ -153,15 +153,17 @@ Puedes incrustar estas tarjetas dinámicas en cualquier `README.md` apuntando a 
 │   ├── i18n/                  # Diccionarios bilingües y utilidades (ui.ts, utils.ts)
 │   ├── layouts/               # Plantilla estructural con SEO, Open Graph y JSON-LD (Layout.astro)
 │   ├── pages/                 # Rutas estáticas (index.astro, 404.astro, en/index.astro)
-│   └── styles/                # Sistema de diseño, tokens CSS y estilos de impresión (global.css)
+│   ├── styles/                # Sistema de diseño, tokens CSS y estilos de impresión (global.css)
+│   └── utils/                 # Utilidades compartidas (vigencia y expiración de certificaciones: courses.ts)
 ├── tests/                     # Suite de pruebas unitarias e integridad con Vitest
+│   ├── courses.test.ts        # Validación de vigencia y ocultamiento automático de certificaciones vencidas
 │   ├── i18n.test.ts           # Paridad de claves y validación de traducciones ES/EN
 │   ├── llm.test.ts            # Consistencia de archivos públicos llm.txt y llms.txt
 │   ├── sync.test.ts           # Sincronización de versiones (package.json, CLI, PWA, docs) y hashes CSP
 │   └── utils.test.ts          # Pruebas unitarias de funciones auxiliares de i18n y rutas
 ├── ADR.md                     # Registro de Decisiones de Arquitectura (Architecture Decision Record)
 ├── CHANGELOG.md               # Historial detallado de versiones y cambios del proyecto
-├── context.md                 # Contexto técnico y arquitectónico del proyecto
+├── CONTEXT.md                 # Contexto técnico y arquitectónico del proyecto
 ├── astro.config.mjs           # Configuración de Astro, Sitemap, Robots.txt y compresión Gzip/Brotli
 ├── eslint.config.mjs          # Configuración plana (Flat Config) de ESLint v10 + Astro + A11y
 ├── package.json               # Dependencias, scripts y definición estricta de packageManager
@@ -199,14 +201,14 @@ Este proyecto utiliza `pnpm` (`v12.28.0`) como gestor de paquetes. Asegúrate de
 
 ### CI/CD (GitHub Actions)
 
-Al hacer push a la rama `main`, el workflow [`.github/workflows/sftp-deploy.yml`](file:///Users/joaltoroc/Code/joaltoroc/jatc.co/.github/workflows/sftp-deploy.yml) ejecuta:
+Al hacer push a la rama `main`, el workflow [`.github/workflows/sftp-deploy.yml`](./.github/workflows/sftp-deploy.yml) ejecuta:
 
 1. **Configuración de entorno:** Instala `pnpm` (leyendo automáticamente `packageManager` desde `package.json`) y Node.js 24 con caché de dependencias.
 2. **Instalación determinista:** Ejecuta `pnpm install --frozen-lockfile`.
 3. **Puerta de Calidad y Compilación (Quality Gate):** Ejecuta `pnpm lint` y `pnpm check`, compila la aplicación (`pnpm build`) generando los activos optimizados y pre-comprimidos (`.gz` / `.br`) en `./dist/`, y posteriormente ejecuta `pnpm test` para verificar pruebas unitarias, sincronización de versiones y paridad exacta 1:1 de hashes CSP contra el HTML compilado.
 4. **Despliegue Seguro:** Transfiere el directorio `./dist/` al servidor de producción mediante SFTP usando una acción fijada por commit SHA inmutable.
 
-Adicionalmente, el workflow [`.github/workflows/repo-metadata.yml`](file:///Users/joaltoroc/Code/joaltoroc/jatc.co/.github/workflows/repo-metadata.yml) sincroniza automáticamente la sección **About** del repositorio en GitHub (`description`, `homepage` y `topics` tomados de `keywords` en `package.json`) y publica/actualiza el **GitHub Release** correspondiente extrayendo las notas de `CHANGELOG.md`.
+Adicionalmente, el workflow [`.github/workflows/repo-metadata.yml`](./.github/workflows/repo-metadata.yml) sincroniza automáticamente la sección **About** del repositorio en GitHub (`description`, `homepage` y `topics` tomados de `keywords` en `package.json`) y publica/actualiza el **GitHub Release** correspondiente extrayendo las notas de `CHANGELOG.md`.
 
 ---
 

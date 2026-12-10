@@ -1,11 +1,44 @@
 ---
 // Courses Component
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { isCourseVisible, type CourseItem } from '../utils/courses';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const coursesListEs = [
+const coursesListEs: CourseItem[] = [
+  {
+    title:
+      'ISO/IEC 42001:2023 Lead Auditor Professional Certification (I42001LA)',
+    source: 'CertiProf',
+    date: 'Diciembre 2026',
+    diploma:
+      '/diplomas/CertiProf-ISO-IEC-42001-2023-Lead-Auditor-I42001LA.webp',
+    badgeUrl:
+      'https://badgeclaimed.com/app/badges/7fcd3f54-eeb7-4721-ae37-999cee831636',
+    expiresAt: '2029-12-08',
+  },
+  {
+    title:
+      'ISO/IEC 42001:2023 Internal Auditor Professional Certification (I42001IA)',
+    source: 'CertiProf',
+    date: 'Diciembre 2026',
+    diploma:
+      '/diplomas/CertiProf-ISO-IEC-42001-2023-Internal-Auditor-I42001IA.webp',
+    badgeUrl:
+      'https://badgeclaimed.com/app/badges/879edb3d-557d-4352-bd08-2c1d0197e1c6',
+    expiresAt: '2029-12-09',
+  },
+  {
+    title: 'Cybersecurity Awareness Professional Certification (CAPC)',
+    source: 'CertiProf',
+    date: 'Diciembre 2026',
+    diploma:
+      '/diplomas/CertiProf-Cybersecurity-Awareness-Professional-Certification-CAPC.webp',
+    badgeUrl:
+      'https://badgeclaimed.com/app/badges/532fa323-334b-4a9e-a073-1a33d969e127',
+    expiresAt: '2027-12-09',
+  },
   {
     title: 'Curso de Prompt Engineering',
     source: 'Platzi',
@@ -222,7 +255,39 @@ const coursesListEs = [
   },
 ];
 
-const coursesListEn = [
+const coursesListEn: CourseItem[] = [
+  {
+    title:
+      'ISO/IEC 42001:2023 Lead Auditor Professional Certification (I42001LA)',
+    source: 'CertiProf',
+    date: 'December 2026',
+    diploma:
+      '/diplomas/CertiProf-ISO-IEC-42001-2023-Lead-Auditor-I42001LA.webp',
+    badgeUrl:
+      'https://badgeclaimed.com/app/badges/7fcd3f54-eeb7-4721-ae37-999cee831636',
+    expiresAt: '2029-12-08',
+  },
+  {
+    title:
+      'ISO/IEC 42001:2023 Internal Auditor Professional Certification (I42001IA)',
+    source: 'CertiProf',
+    date: 'December 2026',
+    diploma:
+      '/diplomas/CertiProf-ISO-IEC-42001-2023-Internal-Auditor-I42001IA.webp',
+    badgeUrl:
+      'https://badgeclaimed.com/app/badges/879edb3d-557d-4352-bd08-2c1d0197e1c6',
+    expiresAt: '2029-12-09',
+  },
+  {
+    title: 'Cybersecurity Awareness Professional Certification (CAPC)',
+    source: 'CertiProf',
+    date: 'December 2026',
+    diploma:
+      '/diplomas/CertiProf-Cybersecurity-Awareness-Professional-Certification-CAPC.webp',
+    badgeUrl:
+      'https://badgeclaimed.com/app/badges/532fa323-334b-4a9e-a073-1a33d969e127',
+    expiresAt: '2027-12-09',
+  },
   {
     title: 'Prompt Engineering Course',
     source: 'Platzi',
@@ -441,6 +506,7 @@ const coursesListEn = [
 ];
 
 const coursesList = lang === 'en' ? coursesListEn : coursesListEs;
+const visibleCourses = coursesList.filter((course) => isCourseVisible(course));
 ---
 
 <section id="courses" class="courses-section">
@@ -451,47 +517,66 @@ const coursesList = lang === 'en' ? coursesListEn : coursesListEs;
     </div>
 
     <div class="courses-list">
-      {coursesList
-        .filter((course) => !course.hidden)
-        .map((course, index) => (
-          <a
-            href={course.diploma}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="course-item glass diploma-link"
-            data-index={index}
-            data-title={course.title}
-            data-source={course.source}
-            data-date={course.date}
-            data-diploma={course.diploma}
-            aria-label={t('courses.credentialLabel').replace(
-              '{title}',
-              `${course.title} - ${course.source}`
-            )}
-          >
-            <div class="course-icon">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="12" cy="8" r="7" />
-                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-              </svg>
-            </div>
-            <div class="course-info">
-              <h3 class="course-title">{course.title}</h3>
-              <span class="course-source">
-                {course.source} - {course.date}
+      {visibleCourses.map((course, index) => (
+        <a
+          href={course.diploma}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="course-item glass diploma-link"
+          data-index={index}
+          data-title={course.title}
+          data-source={course.source}
+          data-date={course.date}
+          data-diploma={course.diploma}
+          data-badge={course.badgeUrl || ''}
+          data-expires-at={course.expiresAt || ''}
+          aria-label={t('courses.credentialLabel').replace(
+            '{title}',
+            `${course.title} - ${course.source}`
+          )}
+        >
+          <div class="course-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="7" />
+              <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+            </svg>
+          </div>
+          <div class="course-info">
+            <h3 class="course-title">{course.title}</h3>
+            <span class="course-source">
+              {course.source} - {course.date}
+            </span>
+            {course.badgeUrl && (
+              <span class="course-badge-pill">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                {t('courses.verifiedBadgeTag')}
               </span>
-            </div>
-          </a>
-        ))}
+            )}
+          </div>
+        </a>
+      ))}
     </div>
 
     <!-- Modal para el Diploma -->
@@ -524,6 +609,45 @@ const coursesList = lang === 'en' ? coursesListEn : coursesListEs;
               {t('courses.modalTitle')}
             </h3>
             <p id="modal-meta" class="modal-meta"></p>
+            <a
+              id="modal-badge-link"
+              href={visibleCourses[0]?.badgeUrl || 'https://www.jatc.co'}
+              class="modal-badge-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+              <span>{t('courses.verifyBadge')}</span>
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+            </a>
           </div>
           <div class="modal-image-panel">
             <!-- Navigation Buttons -->
@@ -654,8 +778,23 @@ const coursesList = lang === 'en' ? coursesListEn : coursesListEs;
   }
 
   .course-source {
+    display: block;
     font-size: 0.85rem;
     color: var(--text-secondary);
+  }
+
+  .course-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.45rem;
+    padding: 0.18rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
   }
 
   /* Estilos del Modal */
@@ -732,6 +871,42 @@ const coursesList = lang === 'en' ? coursesListEn : coursesListEs;
     font-size: 0.9rem;
     color: var(--text-secondary);
     font-weight: 500;
+  }
+
+  .modal-badge-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: var(--space-3);
+    padding: 0.5rem 1.05rem;
+    min-height: 44px;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    text-decoration: none;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast),
+      transform 160ms var(--ease-out);
+  }
+
+  .modal-badge-link[hidden] {
+    display: none;
+  }
+
+  .modal-badge-link:hover {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #ffffff;
+  }
+
+  .modal-badge-link:active {
+    transform: scale(0.96);
   }
 
   .modal-image-panel {
@@ -859,26 +1034,47 @@ const coursesList = lang === 'en' ? coursesListEn : coursesListEs;
 </style>
 
 <script>
+  import { isCourseExpired } from '../utils/courses';
+
   const initModal = () => {
     const modal = document.getElementById('diploma-modal');
     const modalImg = document.getElementById('modal-image');
     const modalTitle = document.getElementById('modal-title');
     const modalMeta = document.getElementById('modal-meta');
+    const modalBadgeLink = document.getElementById(
+      'modal-badge-link'
+    ) as HTMLAnchorElement | null;
     const closeBtn = document.getElementById('close-modal');
     const prevBtn = document.getElementById('prev-modal');
     const nextBtn = document.getElementById('next-modal');
-    const diplomaLinks = document.querySelectorAll('.diploma-link');
+    const allDiplomaLinks = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>('.diploma-link')
+    );
 
     if (!modal || !modalImg || modal.dataset.initialized === 'true') return;
     modal.dataset.initialized = 'true';
 
-    // Dynamically retrieve the items list from DOM elements data-attributes
-    const items = Array.from(diplomaLinks).map((link) => ({
-      index: parseInt(link.getAttribute('data-index') || '0', 10),
+    // Remove any certification that expired after static build time
+    const now = new Date();
+    const activeDiplomaLinks: HTMLAnchorElement[] = [];
+    allDiplomaLinks.forEach((link) => {
+      const expiresAt = link.getAttribute('data-expires-at') || '';
+      if (isCourseExpired(expiresAt, now)) {
+        link.remove();
+      } else {
+        link.setAttribute('data-index', String(activeDiplomaLinks.length));
+        activeDiplomaLinks.push(link);
+      }
+    });
+
+    // Dynamically retrieve the active items list from DOM elements data-attributes
+    const items = activeDiplomaLinks.map((link, index) => ({
+      index,
       title: link.getAttribute('data-title') || '',
       source: link.getAttribute('data-source') || '',
       date: link.getAttribute('data-date') || '',
       diploma: link.getAttribute('data-diploma') || '',
+      badgeUrl: link.getAttribute('data-badge') || '',
     }));
 
     let currentIndex = 0;
@@ -888,9 +1084,18 @@ const coursesList = lang === 'en' ? coursesListEn : coursesListEs;
     const getFocusableElements = () =>
       Array.from(
         modal.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+          'button:not([disabled]):not([hidden]), [href]:not([hidden]), [tabindex]:not([tabindex="-1"]):not([hidden])'
         )
       );
+
+    const isSafeHttpsUrl = (value: string) => {
+      if (!value) return false;
+      try {
+        return new URL(value).protocol === 'https:';
+      } catch {
+        return false;
+      }
+    };
 
     const updateModal = () => {
       const item = items[currentIndex];
@@ -913,9 +1118,18 @@ const coursesList = lang === 'en' ? coursesListEn : coursesListEs;
         modalTitle.setAttribute('aria-label', item.title);
       }
       if (modalMeta) modalMeta.textContent = `${item.source} - ${item.date}`;
+      if (modalBadgeLink) {
+        if (isSafeHttpsUrl(item.badgeUrl)) {
+          modalBadgeLink.href = item.badgeUrl;
+          modalBadgeLink.hidden = false;
+        } else {
+          modalBadgeLink.removeAttribute('href');
+          modalBadgeLink.hidden = true;
+        }
+      }
     };
 
-    diplomaLinks.forEach((link) => {
+    activeDiplomaLinks.forEach((link) => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
         lastFocusedElement = link as HTMLElement;
@@ -949,6 +1163,10 @@ const coursesList = lang === 'en' ? coursesListEn : coursesListEs;
           modalTitle.setAttribute('aria-label', placeholder);
         }
         if (modalMeta) modalMeta.textContent = '';
+        if (modalBadgeLink) {
+          modalBadgeLink.removeAttribute('href');
+          modalBadgeLink.hidden = true;
+        }
         closeCleanupTimer = null;
       }, 300);
     };

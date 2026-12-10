@@ -128,6 +128,8 @@ export const ui = {
       'Ver credencial de {title} (abre en una nueva pestaña)',
     'courses.modalTitle': 'Detalles del Diploma',
     'courses.modalImageAlt': 'Diploma de certificación',
+    'courses.verifyBadge': 'Ver insignia verificada',
+    'courses.verifiedBadgeTag': 'Insignia verificada',
     'test.fallbackOnlyEs': 'Solo Español',
   },
   en: {
@@ -246,5 +248,7 @@ export const ui = {
       'View credential for {title} (opens in a new tab)',
     'courses.modalTitle': 'Diploma Details',
     'courses.modalImageAlt': 'Certification diploma',
+    'courses.verifyBadge': 'View verified badge',
+    'courses.verifiedBadgeTag': 'Verified badge',
   },
 } as const;

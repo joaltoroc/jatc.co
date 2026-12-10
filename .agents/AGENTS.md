@@ -1,6 +1,6 @@
 # Custom Rules
 
-- **Documentation Sync:** Whenever you modify any code, styles, or configuration in this repository, you MUST review and update `README.md` and `context.md` (if they are relevant to the change) to ensure that the documentation remains perfectly synchronized with the codebase.
+- **Documentation Sync:** Whenever you modify any code, styles, or configuration in this repository, you MUST review and update `README.md` and `CONTEXT.md` (if they are relevant to the change) to ensure that the documentation remains perfectly synchronized with the codebase.
 - **Lint, Formatting & Syntax Validation:** Whenever you modify any code, styles, or configuration in this repository, you MUST run the formatter (`pnpm run format`) and then the linter (`pnpm lint`) to ensure that all changes are formatted correctly and there are no syntax or style violations before completing a task.
 - **Build Verification:** Always verify that the static compilation (`pnpm build`) builds successfully without errors.
 - **TypeScript Integrity:** Run Astro/TypeScript type checking (`pnpm check`) to guarantee all type signatures are intact and error-free.
